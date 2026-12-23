@@ -1,31 +1,38 @@
 #!/usr/bin/env python3
-"""One egg upgraded with a single addition: miso, butter-fried.
+"""Miso Butter Egg: one egg, one addition, no clichés.
 
-Cliches avoided: avocado, bacon, cheese, hot sauce, truffle, chili
-crisp. One addition only (a teaspoon of miso whisked in) and one
-trick (fry in butter until the edges lace and caramelize salty-
-sweet). Plain text, no URLs or hashtags, 151 of 180 characters.
+Avocado, bacon, cheese and chili crisp are the obvious upgrades.
+A teaspoon of miso whisked straight into the egg is the smarter
+one: it seasons from inside, and butter-frying turns the lacy
+edges salty-sweet and caramelised. Eaten from the pan, chef-style.
 """
-import os
+from pathlib import Path
 
-TEXT = (
+BREAKFAST = (
     "Whisk a teaspoon of miso into the egg, fry it in butter until the "
     "edges lace and caramelize salty-sweet, then eat it straight from "
     "the pan like a chef."
 )
 
 
-def main() -> None:
-    assert len(TEXT) <= 180, len(TEXT)
-    assert "\n" not in TEXT
-    assert "http" not in TEXT and "#" not in TEXT
-    assert "miso" in TEXT and "egg" in TEXT
-    out_dir = "/output" if os.path.isdir("/output") else "."
-    for name in ("entry.txt", "entry.md"):
-        with open(os.path.join(out_dir, name), "w", encoding="utf-8") as fh:
-            fh.write(TEXT + "\n")
-    print(TEXT)
+def output_folder() -> Path:
+    shared = Path("/output")
+    return shared if shared.is_dir() else Path(".")
+
+
+def emit() -> None:
+    # Brief limits: one plain-text line under 180 characters, no
+    # links and no hashtags, exactly one upgrade to the plain egg.
+    assert len(BREAKFAST) <= 180
+    assert "\n" not in BREAKFAST
+    assert "http" not in BREAKFAST and "#" not in BREAKFAST
+    assert BREAKFAST.count("miso") == 1
+    folder = output_folder()
+    for filename in ("entry.txt", "entry.md"):
+        (folder / filename).write_text(BREAKFAST + "\n",
+                                       encoding="utf-8")
+    print(BREAKFAST)
 
 
 if __name__ == "__main__":
-    main()
+    emit()
